@@ -1135,3 +1135,186 @@ window.pred6mwt = function (p, a) {
     : (7.57 * h) - (5.02 * ed) - (1.76 * w) - 309);
 };
 if (window.RELATE) window.RELATE.pred6mwt = window.pred6mwt;
+/* =====================================================================
+ ATLAS v2 · capa de presentación — pegar AL FINAL de mejoras.js
+ - Silueta humana rellena (mismos anclajes: NO hay que reubicar puntos)
+ - Puntos nítidos: halo blanco, núcleo, hover, selección accesible
+ - Anticolisión: los puntos visibles se separan automáticamente
+ - index.html NO se modifica. Revertir = borrar este bloque.
+ ===================================================================== */
+(function(){
+'use strict';
+if (typeof window.silueta !== 'function') return; // index.html no cargado
+
+/* ---- 0. Estilos (cubren también el modo oscuro) ---- */
+const st = document.createElement('style');
+st.textContent = `
+.atlas-body{fill:url(#skinG);stroke:#8fa0b5;stroke-width:2.2;stroke-linejoin:round}
+.atlas-shade{fill:none;stroke:#b9c6d6;stroke-width:1.8;stroke-linecap:round}
+body.dark .atlas-body{fill:#22314e;stroke:#3d5069}
+body.dark .atlas-shade{stroke:#41597f}
+.trp2{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .12s ease}
+.trp2:hover,.trp2:focus-visible{transform:scale(1.45);outline:none}
+`;
+document.head.appendChild(st);
+
+/* ---- 1. Silueta humana (relleno, no "palitos") ---- */
+window.silueta = function(cx){
+const arm = s => `<path class="atlas-body" d="M ${cx+s*52},124
+  C ${cx+s*70},118 ${cx+s*86},128 ${cx+s*87},146
+  C ${cx+s*88},166 ${cx+s*84},190 ${cx+s*86},212
+  C ${cx+s*89},238 ${cx+s*94},266 ${cx+s*96},290
+  C ${cx+s*97},302 ${cx+s*104},308 ${cx+s*106},316
+  C ${cx+s*108},327 ${cx+s*98},333 ${cx+s*90},329
+  C ${cx+s*83},325 ${cx+s*81},314 ${cx+s*81},302
+  C ${cx+s*78},274 ${cx+s*72},242 ${cx+s*69},214
+  C ${cx+s*65},190 ${cx+s*63},166 ${cx+s*61},150
+  C ${cx+s*59},138 ${cx+s*56},130 ${cx+s*52},128 Z"/>`;
+const leg = s => `<path class="atlas-body" d="M ${cx+s*10},282
+  C ${cx+s*6},320 ${cx+s*8},356 ${cx+s*12},394
+  C ${cx+s*15},420 ${cx+s*16},438 ${cx+s*18},452
+  C ${cx+s*15},472 ${cx+s*16},494 ${cx+s*20},516
+  C ${cx+s*23},540 ${cx+s*25},554 ${cx+s*26},564
+  L ${cx+s*48},564
+  C ${cx+s*48},548 ${cx+s*50},524 ${cx+s*52},502
+  C ${cx+s*54},474 ${cx+s*54},456 ${cx+s*52},440
+  C ${cx+s*52},418 ${cx+s*54},378 ${cx+s*54},348
+  C ${cx+s*54},318 ${cx+s*53},298 ${cx+s*52},282 Z"/>
+  <ellipse class="atlas-body" cx="${cx+s*36}" cy="584" rx="20" ry="12"/>`;
+return `<g>
+  ${leg(-1)}${leg(1)}${arm(-1)}${arm(1)}
+  <path class="atlas-body" d="M ${cx-34},106 L ${cx+34},106
+    C ${cx+54},106 ${cx+72},118 ${cx+72},136
+    C ${cx+70},152 ${cx+62},168 ${cx+58},188
+    C ${cx+55},206 ${cx+52},222 ${cx+54},244
+    C ${cx+57},262 ${cx+62},276 ${cx+60},288
+    C ${cx+58},298 ${cx+50},306 ${cx+38},308
+    C ${cx+24},310 ${cx+14},302 ${cx+10},290 L ${cx+10},282
+    L ${cx-10},282 L ${cx-10},290
+    C ${cx-14},302 ${cx-24},310 ${cx-38},308
+    C ${cx-50},306 ${cx-58},298 ${cx-60},288
+    C ${cx-62},276 ${cx-57},262 ${cx-54},244
+    C ${cx-52},222 ${cx-55},206 ${cx-58},188
+    C ${cx-62},168 ${cx-70},152 ${cx-72},136
+    C ${cx-72},118 ${cx-54},106 ${cx-34},106 Z"/>
+  <path class="atlas-body" d="M ${cx-13},90 L ${cx-15},112 L ${cx+15},112 L ${cx+13},90 Z"/>
+  <path class="atlas-body" d="M ${cx},32 C ${cx+28},32 ${cx+27},60 ${cx+23},78
+    C ${cx+19},93 ${cx+11},99 ${cx},99 C ${cx-11},99 ${cx-19},93 ${cx-23},78
+    C ${cx-27},60 ${cx-28},32 ${cx},32 Z"/>
+</g>`;
+};
+
+/* ---- 2. Detalles anatómicos de referencia ---- */
+window.detalles = function(cx, vista){
+if(vista === 'front') return `<g class="atlas-shade">
+  <path d="M ${cx-36},122 Q ${cx-16},132 ${cx},128 Q ${cx+16},132 ${cx+36},122"/>
+  <line x1="${cx}" y1="134" x2="${cx}" y2="176"/>
+  <path d="M ${cx-46},158 Q ${cx-26},172 ${cx-10},166"/>
+  <path d="M ${cx+46},158 Q ${cx+26},172 ${cx+10},166"/>
+  <path d="M ${cx-48},176 Q ${cx-28},190 ${cx-12},184"/>
+  <path d="M ${cx+48},176 Q ${cx+28},190 ${cx+12},184"/>
+  <line x1="${cx}" y1="182" x2="${cx}" y2="248"/>
+  <circle cx="${cx}" cy="252" r="3" fill="#b9c6d6" stroke="none"/>
+  <circle cx="${cx-33}" cy="432" r="9"/>
+  <circle cx="${cx+33}" cy="432" r="9"/>
+</g>`;
+return `<g class="atlas-shade">
+  <line x1="${cx}" y1="104" x2="${cx}" y2="262"/>
+  <path d="M ${cx-48},126 C ${cx-42},150 ${cx-26},154 ${cx-18},132"/>
+  <path d="M ${cx+48},126 C ${cx+42},150 ${cx+26},154 ${cx+18},132"/>
+  <path d="M ${cx-44},258 Q ${cx-22},270 ${cx-6},264"/>
+  <path d="M ${cx+44},258 Q ${cx+22},270 ${cx+6},264"/>
+  <path d="M ${cx},264 L ${cx+13},280 L ${cx},298 L ${cx-13},280 Z"/>
+  <path d="M ${cx-50},296 Q ${cx-26},310 ${cx-8},302"/>
+  <path d="M ${cx+50},296 Q ${cx+26},310 ${cx+8},302"/>
+</g>`;
+};
+
+/* ---- 3. Anticolisión: separa los puntos visibles ---- */
+function spread(pts, min, cx){
+for(let it=0; it<50; it++){
+  let moved=false;
+  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+    let dx=pts[j].x-pts[i].x, dy=pts[j].y-pts[i].y, d=Math.hypot(dx,dy);
+    if(d<0.01){dx=1;dy=0;d=1;}
+    if(d<min){
+      const p=(min-d)/2, ux=dx/d, uy=dy/d;
+      pts[i].x-=ux*p; pts[i].y-=uy*p;
+      pts[j].x+=ux*p; pts[j].y+=uy*p;
+      moved=true;
+    }
+  }
+  if(!moved) break;
+}
+pts.forEach(q=>{
+  q.x=Math.min(cx+112, Math.max(cx-112, q.x));
+  q.y=Math.min(600, Math.max(28, q.y));
+});
+}
+
+/* ---- 4. Puntos nítidos con selección y teclado ---- */
+window.puntosSVG = function(){
+const activos = new Set(trpFiltrados().map(p=>p.id));
+return [['front',200],['back',600]].map(([v,cx])=>{
+  const pts = TRP.filter(p=>p.v===v).map(p=>({p, on:activos.has(p.id), x:cx+p.x, y:p.y}));
+  spread(pts.filter(q=>q.on), 16, cx);
+  return pts.map(q=>{
+    const c = REG_COLOR[q.p.r] || '#0f766e';
+    if(!q.on) return `<circle cx="${q.x}" cy="${q.y}" r="3.5" fill="${c}" fill-opacity=".18"
+      stroke="#fff" stroke-opacity=".6" stroke-width="1"><title>${esc(q.p.m)}</title></circle>`;
+    const sel = q.p.id === window._atlasSel;
+    return `<g class="trp2" tabindex="0" role="button" aria-label="${esc(q.p.m)}"
+      onclick="showTrp(${q.p.id})" onkeydown="if(event.key==='Enter')showTrp(${q.p.id})">
+      ${sel?`<circle cx="${q.x}" cy="${q.y}" r="13" fill="none" stroke="${c}" stroke-width="2.5" opacity=".6"/>`:''}
+      <circle cx="${q.x}" cy="${q.y}" r="7.5" fill="${c}" stroke="#fff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      <circle cx="${q.x}" cy="${q.y}" r="2.4" fill="#fff" opacity=".9"/>
+      <title>${esc(q.p.m)} · ${esc(q.p.r)}</title></g>`;
+  }).join('');
+}).join('');
+};
+
+/* ---- 5. Selección: resalta el punto al abrir su ficha ---- */
+const _showTrp = window.showTrp;
+window.showTrp = function(id){
+window._atlasSel = id;
+if(typeof _showTrp === 'function') _showTrp(id);
+const g = $('trpLayer'); if(g) g.innerHTML = puntosSVG();
+};
+
+/* ---- 6. Mapa completo (incluye el degradado de la piel) ---- */
+window.renderAtlasMapa = function(){
+$('atlasContent').innerHTML = `
+  <div class="flex flex-wrap gap-2 mb-3">
+    ${REGIONES.map(r=>`<button onclick="atlasFiltro('${r}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border ${atlasRegion===r?'text-white border-transparent':'bg-white text-slate-600'}" style="${atlasRegion===r?'background:'+(REG_COLOR[r]||'#0f766e'):''}">${r}</button>`).join('')}
+  </div>
+  <input id="atlasSearch" value="${esc(atlasBusca)}" oninput="atlasBuscar(this.value)" placeholder="🔍 Buscar músculo, dolor referido o punto gatillo..." aria-label="Buscar punto gatillo" class="w-full p-3 border rounded-lg mb-4">
+  <div class="grid lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2 card p-4">
+      <div class="flex justify-between text-[11px] font-bold text-slate-400 tracking-widest px-2 mb-1">
+        <span>VISTA ANTERIOR</span><span>VISTA POSTERIOR</span>
+      </div>
+      <svg viewBox="0 0 800 700" class="w-full" role="img" aria-label="Mapa de puntos gatillo, vistas anterior y posterior">
+        <defs>
+          <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3ece2"/><stop offset="1" stop-color="#e2dcd2"/>
+          </linearGradient>
+        </defs>
+        ${silueta(200)}${detalles(200,'front')}
+        ${silueta(600)}${detalles(600,'back')}
+        <g id="trpLayer">${puntosSVG()}</g>
+      </svg>
+      <div class="flex flex-wrap gap-2 mt-3 justify-center">
+        ${Object.entries(REG_COLOR).map(([r,c])=>`<span class="flex items-center gap-1 text-[11px] text-slate-600"><span style="background:${c}" class="w-3 h-3 rounded-full inline-block"></span>${r}</span>`).join('')}
+      </div>
+      <p class="text-[11px] text-slate-400 text-center mt-2">Pulsa cualquier punto para ver músculo, dolor referido y test asociado · <strong>${TRP.length} puntos gatillo</strong> · ${TESTS.length} tests · los puntos próximos se separan automáticamente</p>
+    </div>
+    <div id="trpInfo" class="card p-5">
+      <p class="text-slate-400 text-sm">Selecciona un punto del mapa (o de la lista de abajo) para ver su ficha clínica completa.</p>
+    </div>
+  </div>
+  <div class="card p-4 mt-4">
+    <h3 class="font-bold text-sm mb-2">📋 Listado de puntos (${trpFiltrados().length})</h3>
+    <div id="trpList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-1 max-h-64 overflow-y-auto">${listaTrp()}</div>
+  </div>`;
+};
+})();
