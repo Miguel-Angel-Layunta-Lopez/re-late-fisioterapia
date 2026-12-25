@@ -1,5 +1,5 @@
 /* =======================================================================
-   Re-Late · Fisioterapia — service worker v6 (modo sin conexión)
+   Re-Late · Fisioterapia — service worker v7 (modo sin conexión)
    Estrategia:
      navegaciones ... network-first con respaldo en caché
      recursos ....... stale-while-revalidate (incluye el CDN)
@@ -8,10 +8,12 @@
    ======================================================================= */
 'use strict';
 
-var CACHE = 'relate-shell-v6';
+var CACHE = 'relate-shell-v7';
 var SHELL = ['./', './index.html', './manifest.json', './mejoras.css', './mejoras.js', './icon.svg'];
-var OPT = ['vendor/tailwind-3.4.16.js', 'vendor/chart-4.4.1.umd.min.js',
-           'icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-maskable-512.png'];
+// OPT: ficheros opcionales a precachear. En esta versión Tailwind y Chart.js
+// se sirven por CDN (no existen en /vendor) y los PNG de iconos están pendientes
+// de publicar, así que la lista va vacía para no producir 404 en la consola.
+var OPT = [];
 
 self.addEventListener('install', function (event) {
   event.waitUntil((async () => {
