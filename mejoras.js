@@ -1116,6 +1116,8 @@
   RL.anadirEvidencia = function (i) { if (i && i.k && i.t) RL.EVIDENCIA.push(i); };
   RL.estado = estado;
   console.info('%cRe-Late · capa v' + V + ' (parte 2) activa', 'color:#0f766e;font-weight:bold');
+if (typeof RELATE !== "undefined") { globalThis.RELATE = RELATE; }   // ← pega esta línea aquí debajo
+
 })();
 /* ---- corrección 6MWT: ecuaciones de Enright & Sherrill (AJRCCM 1998) ---- */
 window.pred6mwt = function (p, a) {
