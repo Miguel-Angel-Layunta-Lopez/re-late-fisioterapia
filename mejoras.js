@@ -1116,7 +1116,7 @@
   RL.anadirEvidencia = function (i) { if (i && i.k && i.t) RL.EVIDENCIA.push(i); };
   RL.estado = estado;
   console.info('%cRe-Late · capa v' + V + ' (parte 2) activa', 'color:#0f766e;font-weight:bold');
-if (typeof RELATE !== "undefined") { globalThis.RELATE = RELATE; }   // ← pega esta línea aquí debajo
+
 
 })();
 /* ---- corrección 6MWT: ecuaciones de Enright & Sherrill (AJRCCM 1998) ---- */
@@ -1320,3 +1320,15 @@ $('atlasContent').innerHTML = `
   </div>`;
 };
 })();
+/* --- export RELATE a la consola (parche) --- */
+try {
+  window.RELATE = window.RELATE || {};
+  ['imc','map','rpp','fcMaxCls','fcMaxTanaka','fcMaxGellish','fcMaxNes',
+   'fcReserva','karvonen','zonas','pred6mwt','pctPred','banda6m','mid6m',
+   'gripLow','ewgsop2','tugBand','gaitBand','bergBand','stsRef',
+   'oddi','ndi','evaBand','ipaq','wcs','gds15','edadDe'
+  ].forEach(function (n) {
+    try { if (typeof eval(n) === 'function') window.RELATE[n] = eval(n); } catch (e) {}
+  });
+  console.log('RELATE expuesto ·', Object.keys(window.RELATE).length, 'funciones');
+} catch (e) { console.warn('parche RELATE', e); }
